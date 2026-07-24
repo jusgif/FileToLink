@@ -25,9 +25,9 @@ def str_to_int_set(val: str) -> Set[int]:
 
 
 class Var:
-    API_ID: int = int(os.getenv("API_ID", "0"))
-    API_HASH: str = os.getenv("API_HASH", "")
-    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
+    API_ID: int = int(os.getenv("TG_API_ID", "0"))
+    API_HASH: str = os.getenv("TG_API_HASH", "")
+    BOT_TOKEN: str = os.getenv("TG_BOT_FATHER_TOKEN", "")
 
     if not all([API_ID, API_HASH, BOT_TOKEN]):
         logger.critical("Missing required Telegram API configuration")
@@ -40,8 +40,7 @@ class Var:
     BIN_CHANNEL: int = int(os.getenv("BIN_CHANNEL", "0"))
 
     if not BIN_CHANNEL:
-        logger.critical("BIN_CHANNEL is required")
-        raise ValueError("BIN_CHANNEL is required")
+        logger.warning("BIN_CHANNEL is not set. File storage features that depend on a binary channel will be disabled until it is configured.")
 
     PORT: int = int(os.getenv("PORT", "8080"))
     BIND_ADDRESS: str = os.getenv("BIND_ADDRESS", "0.0.0.0")
@@ -64,8 +63,7 @@ class Var:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "")
 
     if not DATABASE_URL:
-        logger.critical("DATABASE_URL is required")
-        raise ValueError("DATABASE_URL is required")
+        logger.warning("DATABASE_URL is not set. Features that depend on persistent storage will be unavailable until it is configured.")
 
     MAX_BATCH_FILES: int = int(os.getenv("MAX_BATCH_FILES", "50"))
 
